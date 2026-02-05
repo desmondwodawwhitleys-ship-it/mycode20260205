@@ -1,0 +1,77 @@
+<view class="container">
+  <!-- 日期选择 -->
+  <view class="date-picker card flex justify-between items-center">
+    <view class="arrow" bindtap="prevDay">◀</view>
+    <picker mode="date" value="{{currentDate}}" bindchange="onDateChange">
+      <view class="current-date">{{displayDate}}</view>
+    </picker>
+    <view class="arrow" bindtap="nextDay">▶</view>
+  </view>
+
+  <!-- 日志内容 -->
+  <view class="log-form card" wx:if="{{!hasLog}}">
+    <view class="form-title">今日工作日志</view>
+
+    <view class="form-item">
+      <view class="form-label">今日完成工作</view>
+      <textarea
+        class="form-textarea"
+        placeholder="请输入今日完成的主要工作内容..."
+        value="{{formData.completed}}"
+        bindinput="onInputCompleted"
+        maxlength="500"
+      ></textarea>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">明日工作计划</view>
+      <textarea
+        class="form-textarea"
+        placeholder="请输入明日的工作计划..."
+        value="{{formData.planned}}"
+        bindinput="onInputPlanned"
+        maxlength="500"
+      ></textarea>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">问题与建议</view>
+      <textarea
+        class="form-textarea"
+        placeholder="请输入遇到的问题或建议（选填）..."
+        value="{{formData.issues}}"
+        bindinput="onInputIssues"
+        maxlength="500"
+      ></textarea>
+    </view>
+
+    <button class="submit-btn" bindtap="submitLog">提交日志</button>
+  </view>
+
+  <!-- 已提交的日志 -->
+  <view class="log-detail card" wx:else>
+    <view class="log-header flex justify-between items-center">
+      <text class="log-title">工作日志</text>
+      <text class="log-status submitted">已提交</text>
+    </view>
+
+    <view class="log-section">
+      <view class="section-label">今日完成工作</view>
+      <view class="section-content">{{logDetail.completed}}</view>
+    </view>
+
+    <view class="log-section">
+      <view class="section-label">明日工作计划</view>
+      <view class="section-content">{{logDetail.planned}}</view>
+    </view>
+
+    <view class="log-section" wx:if="{{logDetail.issues}}">
+      <view class="section-label">问题与建议</view>
+      <view class="section-content">{{logDetail.issues}}</view>
+    </view>
+
+    <view class="log-footer">
+      <text class="submit-time">提交时间: {{logDetail.submitTime}}</text>
+    </view>
+  </view>
+</view>

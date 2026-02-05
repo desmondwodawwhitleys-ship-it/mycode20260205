@@ -1,0 +1,67 @@
+<view class="container">
+  <!-- 顶部用户信息 -->
+  <view class="header card">
+    <view class="user-info flex items-center">
+      <image class="avatar" src="{{userInfo.profile.avatarUrl || '/assets/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-detail flex-1">
+        <text class="nickname">{{userInfo.profile.nickname || '未登录'}}</text>
+        <text class="role text-secondary text-sm">{{roleText}}</text>
+      </view>
+      <view class="date-info text-right">
+        <text class="date">{{currentDate}}</text>
+        <text class="weekday text-secondary text-sm">{{weekday}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-entry card">
+    <view class="entry-grid flex flex-wrap">
+      <view class="entry-item" bindtap="goToLog">
+        <view class="entry-icon log-icon"></view>
+        <text>工作日志</text>
+      </view>
+      <view class="entry-item" bindtap="goToNotice">
+        <view class="entry-icon notice-icon"></view>
+        <text>通知公告</text>
+      </view>
+      <view class="entry-item" bindtap="goToSchedule">
+        <view class="entry-icon schedule-icon"></view>
+        <text>排班查询</text>
+      </view>
+      <view class="entry-item" bindtap="goToTask">
+        <view class="entry-icon task-icon"></view>
+        <text>我的任务</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 业绩指标卡片 -->
+  <view class="section-title flex justify-between items-center">
+    <text class="title">业绩指标</text>
+    <text class="more text-secondary text-sm" bindtap="viewAllIndicators">查看全部 ></text>
+  </view>
+
+  <view class="indicator-list">
+    <view class="indicator-card card" wx:for="{{indicators}}" wx:key="name">
+      <view class="indicator-header flex justify-between">
+        <text class="indicator-name">{{item.name}}</text>
+        <text class="indicator-trend {{item.trend > 0 ? 'up' : 'down'}}">
+          {{item.trend > 0 ? '↑' : '↓'}}{{item.trendValue}}%
+        </text>
+      </view>
+      <view class="indicator-value">{{item.value}}</view>
+      <view class="indicator-target text-secondary text-sm">
+        目标: {{item.target}} | 完成率: {{item.rate}}%
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{item.rate > 100 ? 100 : item.rate}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

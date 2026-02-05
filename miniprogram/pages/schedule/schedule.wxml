@@ -1,0 +1,71 @@
+<view class="container">
+  <!-- 月份选择器 -->
+  <view class="month-picker card flex justify-between items-center">
+    <view class="arrow" bindtap="prevMonth">◀</view>
+    <view class="current-month">{{currentYear}}年{{currentMonth}}月</view>
+    <view class="arrow" bindtap="nextMonth">▶</view>
+  </view>
+
+  <!-- 日历头部 -->
+  <view class="calendar card">
+    <view class="calendar-header flex">
+      <view class="weekday-item" wx:for="{{weekdays}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <!-- 日历网格 -->
+    <view class="calendar-body">
+      <view class="calendar-row flex" wx:for="{{calendarDays}}" wx:key="index">
+        <view
+          class="day-item {{day.isCurrentMonth ? '' : 'other-month'}} {{day.isToday ? 'today' : ''}} {{day.isSelected ? 'selected' : ''}}"
+          wx:for="{{item}}"
+          wx:for-item="day"
+          wx:key="date"
+          bindtap="selectDate"
+          data-date="{{day.date}}"
+        >
+          <text class="day-num">{{day.day}}</text>
+          <view class="shift-dot {{day.shift}}" wx:if="{{day.shift}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 班次图例 -->
+  <view class="legend card flex justify-around">
+    <view class="legend-item flex items-center">
+      <view class="legend-dot morning"></view>
+      <text>早班</text>
+    </view>
+    <view class="legend-item flex items-center">
+      <view class="legend-dot afternoon"></view>
+      <text>晚班</text>
+    </view>
+    <view class="legend-item flex items-center">
+      <view class="legend-dot full_day"></view>
+      <text>全天</text>
+    </view>
+    <view class="legend-item flex items-center">
+      <view class="legend-dot rest"></view>
+      <text>休息</text>
+    </view>
+  </view>
+
+  <!-- 选中日期的排班详情 -->
+  <view class="schedule-detail card" wx:if="{{selectedSchedule}}">
+    <view class="detail-header flex justify-between items-center">
+      <text class="detail-date">{{selectedDate}}</text>
+      <text class="detail-shift {{selectedSchedule.shift}}">{{selectedSchedule.shiftText}}</text>
+    </view>
+    <view class="detail-time" wx:if="{{selectedSchedule.shift !== 'rest'}}">
+      <text>工作时间: {{selectedSchedule.startTime}} - {{selectedSchedule.endTime}}</text>
+    </view>
+    <view class="detail-note" wx:if="{{selectedSchedule.note}}">
+      <text>备注: {{selectedSchedule.note}}</text>
+    </view>
+  </view>
+
+  <!-- 调班申请按钮 -->
+  <view class="action-btn" bindtap="applySwap">
+    <text>申请调班</text>
+  </view>
+</view>

@@ -1,0 +1,34 @@
+/* 工行红色主题变量 */
+page {
+  --primary-color: #C41230;
+  --primary-light: #E8546A;
+  --primary-dark: #9E0E26;
+
+  --success-color: #07C160;
+  --warning-color: #FF976A;
+  --danger-color: #EE0A24;
+  --info-color: #1989FA;
+
+  --text-color: #323233;
+  --text-secondary: #646566;
+  --text-placeholder: #C8C9CC;
+  --text-disabled: #C8C9CC;
+
+  --bg-color: #F7F8FA;
+  --bg-white: #FFFFFF;
+  --bg-gray: #F2F3F5;
+
+  --border-color: #EBEDF0;
+  --border-radius: 8rpx;
+  --border-radius-lg: 16rpx;
+
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+
+  --spacing-xs: 8rpx;
+  --spacing-sm: 16rpx;
+  --spacing-md: 24rpx;
+  --spacing-lg: 32rpx;
+  --spacing-xl: 48rpx;
+}

@@ -1,0 +1,60 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="profile-card">
+    <view class="profile-bg"></view>
+    <view class="profile-content">
+      <image
+        class="avatar"
+        src="{{userInfo.profile.avatarUrl || '/assets/images/default-avatar.png'}}"
+        mode="aspectFill"
+        bindtap="chooseAvatar"
+      ></image>
+      <view class="user-info">
+        <text class="nickname">{{userInfo.profile.nickname || '未登录'}}</text>
+        <view class="user-meta flex items-center">
+          <text class="role-tag">{{roleText}}</text>
+          <text class="department" wx:if="{{userInfo.profile.department}}">{{userInfo.profile.department}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section card">
+    <view class="menu-item flex items-center" bindtap="goToMyLogs">
+      <view class="menu-icon log"></view>
+      <text class="menu-text flex-1">我的日志</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item flex items-center" bindtap="goToMyTasks">
+      <view class="menu-icon task"></view>
+      <text class="menu-text flex-1">我的任务</text>
+      <view class="menu-badge" wx:if="{{pendingTaskCount > 0}}">{{pendingTaskCount}}</view>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item flex items-center" bindtap="goToMySchedule">
+      <view class="menu-icon schedule"></view>
+      <text class="menu-text flex-1">我的排班</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <view class="menu-section card">
+    <view class="menu-item flex items-center" bindtap="goToSettings">
+      <view class="menu-icon settings"></view>
+      <text class="menu-text flex-1">设置</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item flex items-center" bindtap="goToAbout">
+      <view class="menu-icon about"></view>
+      <text class="menu-text flex-1">关于</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 登录/退出按钮 -->
+  <view class="action-section">
+    <button class="login-btn" wx:if="{{!isLoggedIn}}" bindtap="login">登录</button>
+    <button class="logout-btn" wx:else bindtap="logout">退出登录</button>
+  </view>
+</view>

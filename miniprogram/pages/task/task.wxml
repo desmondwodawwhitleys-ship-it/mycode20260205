@@ -1,0 +1,66 @@
+<view class="container">
+  <!-- 状态筛选 -->
+  <view class="filter-tabs flex">
+    <view
+      class="tab-item {{currentTab === 'all' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="all"
+    >全部</view>
+    <view
+      class="tab-item {{currentTab === 'pending' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="pending"
+    >待处理</view>
+    <view
+      class="tab-item {{currentTab === 'in_progress' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="in_progress"
+    >进行中</view>
+    <view
+      class="tab-item {{currentTab === 'completed' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="completed"
+    >已完成</view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="task-list">
+    <view
+      class="task-item card"
+      wx:for="{{filteredTasks}}"
+      wx:key="_id"
+      bindtap="viewTask"
+      data-id="{{item._id}}"
+    >
+      <view class="task-header flex justify-between items-start">
+        <view class="task-title-wrap flex-1">
+          <text class="task-title">{{item.title}}</text>
+          <view class="task-priority {{item.priority}}">{{item.priorityText}}</view>
+        </view>
+        <view class="task-status {{item.status}}">{{item.statusText}}</view>
+      </view>
+
+      <view class="task-content text-secondary">{{item.content}}</view>
+
+      <view class="task-footer flex justify-between items-center">
+        <view class="task-assignee flex items-center">
+          <image class="assignee-avatar" src="{{item.assignee.avatarUrl || '/assets/images/default-avatar.png'}}"></image>
+          <text class="assignee-name">{{item.assignee.nickname}}</text>
+        </view>
+        <view class="task-deadline {{item.isOverdue ? 'overdue' : ''}}">
+          <text>截止: {{item.deadlineText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredTasks.length === 0}}">
+      <text>暂无任务</text>
+    </view>
+  </view>
+
+  <!-- 新建任务按钮 -->
+  <view class="fab-btn" bindtap="createTask">
+    <text>+</text>
+  </view>
+</view>

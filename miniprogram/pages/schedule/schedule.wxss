@@ -1,0 +1,162 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 180rpx;
+}
+
+/* 月份选择器 */
+.month-picker {
+  padding: 24rpx 40rpx;
+}
+
+.arrow {
+  font-size: 32rpx;
+  color: var(--primary-color);
+  padding: 10rpx 20rpx;
+}
+
+.current-month {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+/* 日历 */
+.calendar {
+  padding: 20rpx;
+}
+
+.calendar-header {
+  border-bottom: 1rpx solid var(--border-color);
+  padding-bottom: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.weekday-item {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.calendar-row {
+  margin-bottom: 8rpx;
+}
+
+.day-item {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8rpx;
+  position: relative;
+}
+
+.day-num {
+  font-size: 28rpx;
+}
+
+.other-month .day-num {
+  color: var(--text-placeholder);
+}
+
+.today {
+  background: var(--bg-gray);
+}
+
+.today .day-num {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.selected {
+  background: var(--primary-color);
+}
+
+.selected .day-num {
+  color: #fff;
+}
+
+/* 班次点 */
+.shift-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-top: 4rpx;
+}
+
+.shift-dot.morning { background: #4facfe; }
+.shift-dot.afternoon { background: #f5576c; }
+.shift-dot.full_day { background: #43e97b; }
+.shift-dot.rest { background: #c8c9cc; }
+
+/* 图例 */
+.legend {
+  padding: 20rpx;
+}
+
+.legend-item text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+}
+
+.legend-dot.morning { background: #4facfe; }
+.legend-dot.afternoon { background: #f5576c; }
+.legend-dot.full_day { background: #43e97b; }
+.legend-dot.rest { background: #c8c9cc; }
+
+/* 排班详情 */
+.schedule-detail {
+  padding: 24rpx;
+}
+
+.detail-header {
+  margin-bottom: 16rpx;
+}
+
+.detail-date {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.detail-shift {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  color: #fff;
+}
+
+.detail-shift.morning { background: #4facfe; }
+.detail-shift.afternoon { background: #f5576c; }
+.detail-shift.full_day { background: #43e97b; }
+.detail-shift.rest { background: #c8c9cc; }
+
+.detail-time, .detail-note {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-top: 12rpx;
+}
+
+/* 操作按钮 */
+.action-btn {
+  position: fixed;
+  bottom: 120rpx;
+  left: 40rpx;
+  right: 40rpx;
+  height: 88rpx;
+  background: var(--primary-color);
+  color: #fff;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  box-shadow: var(--shadow-md);
+}

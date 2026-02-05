@@ -1,0 +1,19 @@
+{
+  "name": "bank-miniprogram",
+  "version": "1.0.0",
+  "description": "银行营业室内部管理小程序",
+  "scripts": {
+    "lint": "eslint miniprogram/**/*.ts",
+    "lint:fix": "eslint miniprogram/**/*.ts --fix"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "mobx-miniprogram": "^4.13.2",
+    "mobx-miniprogram-bindings": "^2.1.5"
+  }
+}
